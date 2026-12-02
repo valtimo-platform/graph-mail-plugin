@@ -1,7 +1,5 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
@@ -29,6 +27,7 @@ import org.springframework.boot.ssl.pem.PemSslStoreBundle
 import org.springframework.boot.ssl.pem.PemSslStoreDetails
 import org.springframework.http.HttpHeaders
 import org.springframework.web.client.RestClient
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.nio.file.Files
 import java.nio.file.Path
 import java.security.KeyStore
@@ -50,7 +49,7 @@ class GraphMailClientMtlsTest {
     lateinit var tempDir: Path
 
     private val servers = mutableListOf<WireMockServer>()
-    private val objectMapper = ObjectMapper().registerKotlinModule()
+    private val objectMapper = jacksonObjectMapper()
     private val mailbox = "noreply@test.nl"
 
     @AfterEach
@@ -108,9 +107,10 @@ class GraphMailClientMtlsTest {
         alias: String,
         certificate: String,
         key: String,
-    ): KeyStore = PemSslStoreBundle(pem(certificate, key).withAlias(alias).withPassword(STORE_PASSWORD), null).keyStore
+    ): KeyStore =
+        PemSslStoreBundle(pem(certificate, key).withAlias(alias).withPassword(STORE_PASSWORD), null).keyStore!!
 
-    private fun trustStore(certificate: String): KeyStore = PemSslStoreBundle(null, pem(certificate)).trustStore
+    private fun trustStore(certificate: String): KeyStore = PemSslStoreBundle(null, pem(certificate)).trustStore!!
 
     // What HttpClientAuthenticator.sslContext() hands Graph Mail: a client certificate (or none), and
     // the server certificates to trust.

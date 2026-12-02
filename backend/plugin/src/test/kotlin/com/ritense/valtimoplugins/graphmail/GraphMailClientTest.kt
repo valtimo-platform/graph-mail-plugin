@@ -15,8 +15,6 @@
  */
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.client.WireMock.anyUrl
@@ -44,9 +42,10 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.http.HttpHeaders
 import org.springframework.http.client.JdkClientHttpRequestFactory
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientException
+import tools.jackson.module.kotlin.jacksonMapperBuilder
 import java.net.InetSocketAddress
 import java.net.ProxySelector
 import java.net.ServerSocket
@@ -96,7 +95,7 @@ class GraphMailClientTest {
         wireMock = WireMockServer(wireMockConfig().dynamicPort())
         wireMock.start()
 
-        val mapper = ObjectMapper().registerKotlinModule()
+        val mapper = jacksonMapperBuilder().build()
 
         restClientForTests =
             // Built the same way GraphMailAutoConfiguration.graphMailRestClient builds it. The
@@ -115,8 +114,8 @@ class GraphMailClientTest {
                             .build(),
                     ).apply { setReadTimeout(Duration.ofSeconds(30)) },
                 ).messageConverters { converters ->
-                    converters.removeIf { it is MappingJackson2HttpMessageConverter }
-                    converters.add(0, MappingJackson2HttpMessageConverter(mapper))
+                    converters.removeIf { it is JacksonJsonHttpMessageConverter }
+                    converters.add(0, JacksonJsonHttpMessageConverter(mapper))
                 }.build()
 
         client =
