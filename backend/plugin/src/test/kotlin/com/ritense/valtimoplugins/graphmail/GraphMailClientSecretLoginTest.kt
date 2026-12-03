@@ -1,7 +1,5 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.registerKotlinModule
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.client.WireMock.containing
@@ -22,6 +20,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.mock
 import org.springframework.web.client.RestClient
+import tools.jackson.module.kotlin.jacksonObjectMapper
 
 private const val TENANT = "00000000-0000-0000-0000-000000000001"
 private const val TOKEN_PATH = "/$TENANT/oauth2/v2.0/token"
@@ -48,7 +47,7 @@ class GraphMailClientSecretLoginTest {
                 allowNonMicrosoftEndpoints = true,
             )
         // Built as GraphMailAutoConfiguration builds the shared Graph client, which the token request goes over.
-        restClient = GraphMailAutoConfiguration().graphRestClient(ObjectMapper().registerKotlinModule(), properties)
+        restClient = GraphMailAutoConfiguration().graphRestClient(jacksonObjectMapper(), properties)
         clientSecretLogin =
             GraphMailClientSecretLogin(restClient, properties.tokenBaseUrl, properties.graphBaseUrl, GraphTokenCache())
         val pluginService: PluginService = mock()
