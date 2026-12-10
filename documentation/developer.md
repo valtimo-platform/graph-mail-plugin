@@ -8,7 +8,7 @@ Voor het inrichten van de plugin via de beheerinterface: zie [handleiding.md](ha
 
 - Java 17+
 - Node.js >= 22, < 23
-- Valtimo 13.57.0 of hoger (Spring Boot 4)
+- Valtimo 13.58.0 of hoger (Spring Boot 4)
 - Http Client Authentication 4.0.0 of hoger, als Graph Mail zich daarmee aanmeldt (aanbevolen;
   backend en frontend zelf toevoegen, Graph Mail brengt het niet mee)
 - Azure App Registration met een client secret (*Certificates & secrets*) en de
