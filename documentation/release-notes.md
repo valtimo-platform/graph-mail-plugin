@@ -2,6 +2,16 @@
 
 Overzicht van wijzigingen per versie van de Graph Mail-plugin.
 
+## Externe plugin 0.1.0
+
+Eerste versie van deze plugin als externe plugin, naast de bestaande plugin.
+
+- Te gebruiken met de plugin **Mail**: je bouwblokken versturen e-mail via Mail, en jij kiest deze plugin
+  als mailprovider.
+- Werkt met dezelfde lijst van toegestane afzenders als de bestaande plugin.
+
+Zie de [handleiding](externe-plugin.md).
+
 ## 1.2.0
 
 Een Graph Mail-configuratie kan nu zelf de Graph API-URL instellen (**Graph API-URL**, `baseUrl`),

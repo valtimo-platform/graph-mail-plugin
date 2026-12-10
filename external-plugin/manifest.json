@@ -1,0 +1,385 @@
+{
+  "pluginId": "ritense.graph-mail",
+  "version": "0.1.0",
+  "provider": "Ritense",
+  "translations": {
+    "en": {
+      "name": "Microsoft Graph Mail",
+      "description": "Sends mail through Microsoft 365.",
+      "config.tenantId.label": "Tenant ID",
+      "config.tenantId.tooltip": "The directory (tenant) ID of the Entra ID app registration: a GUID, a verified domain such as contoso.onmicrosoft.com, or 'organizations'.",
+      "config.clientId.label": "Client ID",
+      "config.clientId.tooltip": "The application (client) ID of the Entra ID app registration. It needs the Mail.Send application permission with admin consent.",
+      "config.clientSecret.label": "Client secret",
+      "config.clientSecret.tooltip": "A client secret of the app registration. Stored encrypted; leave empty on edit to keep the stored value.",
+      "config.allowedSenders.label": "Allowed senders",
+      "config.allowedSenders.tooltip": "Comma-separated list of sender mailboxes this configuration may send from, e.g. noreply@organisation.gov. Allow an entire domain with @organisation.gov. Mail from any other sender is refused.",
+      "config.allowedSenders.placeholder": "noreply@organisation.gov, @organisation.gov",
+      "config.defaultSenderMailbox.label": "Default sender mailbox",
+      "config.defaultSenderMailbox.tooltip": "Used when a request names no sender, e.g. a building block that calls the generic mail interface without a 'from'. Must be one of the allowed senders.",
+      "config.defaultSenderMailbox.placeholder": "noreply@organisation.gov",
+      "config.baseUrl.label": "Graph API URL",
+      "config.baseUrl.tooltip": "Only fill in when mail does not go to Microsoft directly, e.g. through a gateway of your organisation: https://gateway.organisation.gov/graph. The access token is sent to this URL. Empty: https://graph.microsoft.com.",
+      "config.baseUrl.placeholder": "https://graph.microsoft.com",
+      "action.send-email.senderMailbox.label": "Sender mailbox",
+      "action.send-email.senderMailbox.tooltip": "The mailbox the mail is sent from. Must be on the allowed senders of the configuration. Empty: the default sender mailbox.",
+      "action.send-email.senderMailbox.placeholder": "noreply@organisation.gov",
+      "action.send-email.to.label": "To",
+      "action.send-email.to.tooltip": "Comma-separated recipients, e.g. a@example.com, Jane Doe <b@example.com>. A JSON array or a pv: list works too.",
+      "action.send-email.cc.label": "CC",
+      "action.send-email.cc.tooltip": "Optional comma-separated CC recipients.",
+      "action.send-email.bcc.label": "BCC",
+      "action.send-email.bcc.tooltip": "Optional comma-separated BCC recipients.",
+      "action.send-email.replyTo.label": "Reply-to",
+      "action.send-email.replyTo.tooltip": "Optional comma-separated reply-to addresses. They do not receive the mail.",
+      "action.send-email.subject.label": "Subject",
+      "action.send-email.subject.tooltip": "The subject, at most 255 characters.",
+      "action.send-email.content.label": "Content (HTML)",
+      "action.send-email.content.tooltip": "The HTML body, typically pv:mailHtml. Scripts, event handlers, external CSS references and plain-http images are removed before sending.",
+      "contracts.nl.gzac.mail@1.title": "Mail",
+      "contracts.nl.gzac.mail@1.operations.send-rendered.title": "Send a rendered mail"
+    },
+    "nl": {
+      "name": "Microsoft Graph Mail",
+      "description": "Verstuurt mail via Microsoft 365.",
+      "config.tenantId.label": "Tenant-ID",
+      "config.tenantId.tooltip": "De directory-ID (tenant) van de Entra ID-app-registratie: een GUID, een geverifieerd domein zoals contoso.onmicrosoft.com, of 'organizations'.",
+      "config.clientId.label": "Client-ID",
+      "config.clientId.tooltip": "De applicatie-ID (client) van de Entra ID-app-registratie. Die heeft het applicatierecht Mail.Send met beheerderstoestemming nodig.",
+      "config.clientSecret.label": "Client secret",
+      "config.clientSecret.tooltip": "Een client secret van de app-registratie. Wordt versleuteld opgeslagen; laat het veld bij bewerken leeg om de opgeslagen waarde te houden.",
+      "config.allowedSenders.label": "Toegestane afzenders",
+      "config.allowedSenders.tooltip": "Kommagescheiden lijst van afzendermailboxen waarmee deze configuratie mag versturen, bijv. noreply@gemeente.nl. Een heel domein toestaan kan met @gemeente.nl. E-mail met een andere afzender wordt geweigerd.",
+      "config.allowedSenders.placeholder": "noreply@gemeente.nl, @gemeente.nl",
+      "config.defaultSenderMailbox.label": "Standaardafzender",
+      "config.defaultSenderMailbox.tooltip": "Wordt gebruikt als een verzoek geen afzender noemt, bijv. een bouwblok dat de algemene mailinterface aanroept zonder 'from'. Moet een van de toegestane afzenders zijn.",
+      "config.defaultSenderMailbox.placeholder": "noreply@gemeente.nl",
+      "config.baseUrl.label": "Graph API-URL",
+      "config.baseUrl.tooltip": "Alleen invullen als de e-mail niet rechtstreeks naar Microsoft gaat, bijvoorbeeld via een gateway van je organisatie: https://gateway.gemeente.nl/graph. Het toegangstoken wordt naar deze URL gestuurd. Leeg: https://graph.microsoft.com.",
+      "config.baseUrl.placeholder": "https://graph.microsoft.com",
+      "action.send-email.senderMailbox.label": "Afzendermailbox",
+      "action.send-email.senderMailbox.tooltip": "De mailbox waarvandaan de e-mail wordt verstuurd. Moet bij de toegestane afzenders van de configuratie staan. Leeg: de standaardafzender.",
+      "action.send-email.senderMailbox.placeholder": "noreply@gemeente.nl",
+      "action.send-email.to.label": "Aan",
+      "action.send-email.to.tooltip": "Kommagescheiden ontvangers, bijv. a@voorbeeld.nl, Jan Jansen <b@voorbeeld.nl>. Een JSON-array of een pv:-lijst kan ook.",
+      "action.send-email.cc.label": "CC",
+      "action.send-email.cc.tooltip": "Optionele kommagescheiden CC-ontvangers.",
+      "action.send-email.bcc.label": "BCC",
+      "action.send-email.bcc.tooltip": "Optionele kommagescheiden BCC-ontvangers.",
+      "action.send-email.replyTo.label": "Antwoorden aan",
+      "action.send-email.replyTo.tooltip": "Optionele kommagescheiden antwoordadressen. Deze ontvangen de e-mail niet.",
+      "action.send-email.subject.label": "Onderwerp",
+      "action.send-email.subject.tooltip": "Het onderwerp, maximaal 255 tekens.",
+      "action.send-email.content.label": "Inhoud (HTML)",
+      "action.send-email.content.tooltip": "De HTML-inhoud, meestal pv:mailHtml. Scripts, event handlers, externe CSS-verwijzingen en afbeeldingen via gewoon http worden voor verzending verwijderd.",
+      "contracts.nl.gzac.mail@1.title": "Mail",
+      "contracts.nl.gzac.mail@1.operations.send-rendered.title": "Een opgemaakte e-mail versturen"
+    }
+  },
+  "compatibility": {
+    "minGzacVersion": "13.56.0"
+  },
+  "permissions": {
+    "capabilities": [
+      "http_request",
+      "log"
+    ],
+    "egress": [
+      "login.microsoftonline.com",
+      "graph.microsoft.com"
+    ]
+  },
+  "configurationSchema": {
+    "type": "object",
+    "required": [
+      "tenantId",
+      "clientId",
+      "clientSecret",
+      "allowedSenders"
+    ],
+    "properties": {
+      "tenantId": {
+        "type": "string",
+        "title": "Tenant ID",
+        "minLength": 1,
+        "maxLength": 253,
+        "pattern": "^[^\\s/?#\\\\@]+$"
+      },
+      "clientId": {
+        "type": "string",
+        "title": "Client ID",
+        "minLength": 1
+      },
+      "clientSecret": {
+        "type": "string",
+        "title": "Client secret",
+        "minLength": 1,
+        "x-secret": true
+      },
+      "allowedSenders": {
+        "type": "string",
+        "title": "Allowed senders",
+        "minLength": 2
+      },
+      "defaultSenderMailbox": {
+        "type": "string",
+        "title": "Default sender mailbox",
+        "maxLength": 254
+      },
+      "baseUrl": {
+        "type": "string",
+        "title": "Graph API URL",
+        "format": "uri",
+        "maxLength": 2048,
+        "pattern": "^https://[^\\s?#@]+$",
+        "x-egress-target": true
+      }
+    }
+  },
+  "actions": [
+    {
+      "key": "send-email",
+      "title": "Send email",
+      "description": "Send an email via the Microsoft Graph API",
+      "activityTypes": [
+        "SERVICE_TASK_START"
+      ],
+      "properties": [
+        {
+          "key": "senderMailbox",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "to",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "cc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "bcc",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "replyTo",
+          "type": "string",
+          "required": false
+        },
+        {
+          "key": "subject",
+          "type": "string",
+          "required": true
+        },
+        {
+          "key": "content",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "outputs": [
+        "messageId"
+      ]
+    }
+  ],
+  "provides": [
+    {
+      "contract": "nl.gzac.mail@1",
+      "title": "Mail",
+      "operations": [
+        {
+          "key": "send-rendered",
+          "title": "Send a rendered mail",
+          "input": {
+            "type": "object",
+            "required": [
+              "to",
+              "subject"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "html"
+                ]
+              },
+              {
+                "required": [
+                  "text"
+                ]
+              }
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "to": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "cc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "bcc": {
+                "type": "array",
+                "maxItems": 50,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "replyTo": {
+                "type": "array",
+                "maxItems": 10,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "email"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "email": {
+                      "type": "string",
+                      "minLength": 3,
+                      "maxLength": 320
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 255
+                    }
+                  }
+                }
+              },
+              "from": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 320
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 255
+                  }
+                }
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 998
+              },
+              "html": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "attachments": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "filename",
+                    "contentBase64"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "filename": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "contentType": {
+                      "type": "string",
+                      "maxLength": 255
+                    },
+                    "contentBase64": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "reference": {
+                "type": "string",
+                "maxLength": 255
+              }
+            }
+          },
+          "outputs": [
+            "messageId"
+          ],
+          "output": {
+            "type": "object",
+            "properties": {
+              "messageId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

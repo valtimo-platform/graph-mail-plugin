@@ -1,0 +1,23 @@
+{
+  "name": "graph-mail-external-plugin",
+  "version": "0.1.0",
+  "description": "Microsoft Graph Mail as a Valtimo external plugin",
+  "private": true,
+  "license": "EUPL-1.2",
+  "scripts": {
+    "build": "valtimo-plugin-build --input src/plugin.ts --output dist/plugin.wasm",
+    "pack": "valtimo-plugin-pack --wasm dist/plugin.wasm --output dist",
+    "build:pack": "npm run build && npm run pack",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "sync-provides": "node scripts/sync-provides.mjs"
+  },
+  "devDependencies": {
+    "@extism/js-pdk": "^1.1.0",
+    "@valtimo/plugin-contracts": "file:../../mail-plugin/dist/valtimo-plugin-contracts-1.0.0.tgz",
+    "@valtimo/plugin-sdk": "^1.1.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.12"
+  }
+}
