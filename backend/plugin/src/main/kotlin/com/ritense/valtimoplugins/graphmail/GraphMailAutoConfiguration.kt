@@ -1,6 +1,5 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.service.PluginService
 import com.ritense.resource.service.TemporaryResourceStorageService
 import org.slf4j.LoggerFactory
@@ -17,8 +16,10 @@ import org.springframework.context.event.EventListener
 import org.springframework.core.annotation.Order
 import org.springframework.core.env.Environment
 import org.springframework.http.client.JdkClientHttpRequestFactory
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.json.JsonMapper
 import java.net.InetSocketAddress
 import java.net.Proxy
 import java.net.ProxySelector
@@ -136,8 +137,8 @@ class GraphMailAutoConfiguration {
             .builder()
             .requestFactory(requestFactory)
             .messageConverters { converters ->
-                converters.removeIf { it is MappingJackson2HttpMessageConverter }
-                converters.add(0, MappingJackson2HttpMessageConverter(objectMapper))
+                converters.removeIf { it is JacksonJsonHttpMessageConverter }
+                converters.add(0, JacksonJsonHttpMessageConverter(objectMapper as JsonMapper))
             }.build()
     }
 

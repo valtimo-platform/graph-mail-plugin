@@ -7,9 +7,9 @@ Voor het inrichten van de plugin via de beheerinterface: zie [handleiding.md](ha
 ## Prerequisites
 
 - Java 17+
-- Node.js >= 20, < 23
-- Valtimo 13.x
-- Http Client Authentication 3.1.1 of hoger, als Graph Mail zich daarmee aanmeldt (aanbevolen;
+- Node.js >= 22, < 23
+- Valtimo 13.58.0 of hoger (Spring Boot 4)
+- Http Client Authentication 4.0.0 of hoger, als Graph Mail zich daarmee aanmeldt (aanbevolen;
   backend en frontend zelf toevoegen, Graph Mail brengt het niet mee)
 - Azure App Registration met een client secret (*Certificates & secrets*) en de
   applicatiemachtigingen:
@@ -74,12 +74,12 @@ De ontwikkel-stack bevat een **dummy Microsoft Graph** (MockServer, poort 1080) 
 clientcertificaat eist** (nginx, `https://localhost:8449`). Daarmee kun je de plugin end-to-end
 draaien zonder App Registration, zoals bij een organisatie met zo'n gateway.
 
-Graph Mail meldt zich aan via `http-client-authentication` 3.1.1. Zolang die versie niet op Maven
+Graph Mail meldt zich aan via `http-client-authentication` 4.0.0. Zolang die versie niet op Maven
 Central en npm staat:
 
 1. Backend: draai `./gradlew :backend:plugin:publishToMavenLocal` in de repository van die plugin. Graph
    Mail zoekt eerst in `mavenLocal()`; verwijder
-   `~/.m2/repository/com/ritense/valtimoplugins/http-client-authentication/3.1.1` weer zodra 3.1.1
+   `~/.m2/repository/com/ritense/valtimoplugins/http-client-authentication/4.0.0` weer zodra 4.0.0
    is uitgebracht.
 2. Frontend: bouw daar de library (`npm run build` in `frontend`) en installeer hem hier zonder de
    `package.json` te wijzigen: `npm install --no-save <pad naar die repository>/frontend/dist/plugin`
@@ -195,9 +195,9 @@ De eerste drie gaan naar de configuratie *Microsoft direct*. `GRAPH_MAIL_TOKEN_B
 Voeg de volgende dependency toe aan je `build.gradle.kts`:
 
 ```kotlin
-implementation("com.ritense.valtimoplugins:graph-mail:1.1.0")
+implementation("com.ritense.valtimoplugins:graph-mail:2.0.0")
 // Om aan te melden via een Http Client Authentication-configuratie (aanbevolen):
-implementation("com.ritense.valtimoplugins:http-client-authentication:3.1.1")
+implementation("com.ritense.valtimoplugins:http-client-authentication:4.0.0")
 ```
 
 Graph Mail heeft `http-client-authentication` als `compileOnly`: het brengt die plugin niet mee, zodat
@@ -205,7 +205,7 @@ een upgrade van Graph Mail nooit een plugin toevoegt of de versie van een bestaa
 plugins kunnen ervan afhangen, en twee bibliotheken met dezelfde plugin-key houden de applicatie
 tegen bij het starten). Configuraties die zich nog met een eigen client secret aanmelden (verouderd)
 hebben het niet nodig. Kies je een Http Client Authentication-configuratie terwijl de plugin
-ontbreekt of ouder is dan 3.1.1, dan weigert Graph Mail die bij het opslaan met een melding die dat
+ontbreekt of ouder is dan 4.0.0, dan weigert Graph Mail die bij het opslaan met een melding die dat
 zegt. Had je applicatie al een eerdere versie van die plugin, lees dan diens release notes vanaf die
 versie (zie de [release notes](release-notes.md#110)).
 
@@ -253,7 +253,7 @@ graph-mail:
 npm install @valtimo-plugins/graph-mail
 ```
 
-En `@valtimo-plugins/http-client-authentication` 3.1.1 of hoger, om de configuratie waarmee Graph
+En `@valtimo-plugins/http-client-authentication` 4.0.0 of hoger, om de configuratie waarmee Graph
 Mail zich aanmeldt in het beheerscherm te kunnen invullen (eerdere versies eisen een audience).
 
 Voeg beide modules en specificaties toe aan je `AppModule`:

@@ -1,6 +1,5 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpRequest
@@ -10,6 +9,7 @@ import org.springframework.http.client.ClientHttpRequestInterceptor
 import org.springframework.http.client.ClientHttpResponse
 import org.springframework.util.ConcurrentLruCache
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.io.InputStream

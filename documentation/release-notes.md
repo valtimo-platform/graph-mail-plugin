@@ -2,6 +2,12 @@
 
 Overzicht van wijzigingen per versie van de Graph Mail-plugin.
 
+## 2.0.0
+
+Vereist Valtimo 13.58.0 of hoger. De plugin is bijgewerkt naar Spring Boot 4 en Jackson 3 en werkt daardoor niet
+meer met eerdere Valtimo-versies. Meldt Graph Mail zich aan via Http Client Authentication, dan heb je daarvan
+versie 4.0.0 of hoger nodig.
+
 ## 1.2.0
 
 Een Graph Mail-configuratie kan nu zelf de Graph API-URL instellen (**Graph API-URL**, `baseUrl`),
