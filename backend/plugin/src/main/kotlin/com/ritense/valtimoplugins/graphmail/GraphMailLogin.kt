@@ -1,13 +1,14 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.plugin.domain.PluginConfiguration
 import com.ritense.plugin.domain.PluginConfigurationId
 import com.ritense.plugin.service.PluginService
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.httpclientauthentication.HttpClientAuthenticator
 import org.slf4j.LoggerFactory
 import org.springframework.http.HttpHeaders
 import org.springframework.web.client.RestClientResponseException
+import tools.jackson.databind.node.ObjectNode
 import java.io.IOException
 import java.net.URI
 import java.util.UUID
@@ -40,7 +41,7 @@ internal const val DEPRECATED_LOGIN_MESSAGE =
         "$AUTHENTICATION_PLUGIN_CONFIGURATION_FIELD instead. See the migration steps in the release notes of Graph " +
         "Mail 1.1.0."
 
-internal const val MINIMUM_HTTP_CLIENT_AUTHENTICATION_VERSION = "3.1.1"
+internal const val MINIMUM_HTTP_CLIENT_AUTHENTICATION_VERSION = "4.0.0"
 
 private const val AUTHENTICATOR_CLASS = "com.ritense.valtimoplugins.httpclientauthentication.HttpClientAuthenticator"
 
@@ -319,7 +320,7 @@ class GraphMailLogin(
         properties
             ?.get(name)
             ?.takeUnless { it.isNull }
-            ?.asText()
+            ?.asTextLenient()
             ?.trim()
             ?.takeIf { it.isNotEmpty() }
 

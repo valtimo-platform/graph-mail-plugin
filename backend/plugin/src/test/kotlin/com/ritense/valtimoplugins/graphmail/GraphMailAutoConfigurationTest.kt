@@ -1,6 +1,5 @@
 package com.ritense.valtimoplugins.graphmail
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.service.PluginService
 import com.ritense.resource.service.TemporaryResourceStorageService
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -15,6 +14,8 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Primary
 import org.springframework.web.client.RestClient
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.json.JsonMapper
 
 /**
  * Nothing verified this wiring. Ten beans, a `@Qualifier` that exists specifically to dodge a
@@ -136,7 +137,7 @@ class GraphMailAutoConfigurationTest {
     /** The collaborators a real GZAC application supplies. */
     @Configuration(proxyBeanMethods = false)
     class HostApplicationStubs {
-        @Bean fun objectMapper(): ObjectMapper = ObjectMapper()
+        @Bean fun objectMapper(): ObjectMapper = JsonMapper()
 
         @Bean fun pluginService(): PluginService = mock()
 
